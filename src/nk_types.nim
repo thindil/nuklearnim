@@ -878,46 +878,8 @@ type
     ## Pointer to nk_buffer type
   nk_table* {.importc: "struct nk_table", completeStruct.} = object
     ## Internal Nuklear type
-    `seq`*, size*: cuint
-    keys*, values*: pointer
-    next*, prev*: ptr nk_table
-  nk_page_data* {.bycopy, union.} = object
+  nk_text_edit* {.importc: "struct nk_text_edit".} = object
     ## Internal Nuklear type
-    tbl*: nk_table
-    pan*: nk_panel
-    win*: nk_window
-  nk_page_element* {.importc: "struct nk_page_element",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    data*: nk_page_data
-    next*, prev*: pointer
-  nk_str* {.importc: "struct nk_str", completeStruct.} = object
-    ## Internal Nuklear type
-    buffer*: nk_buffer
-    len*: cint
-  nk_plugin_filter* = proc (text: nk_text_edit; unicode: nk_rune) {.cdecl.}
-    ## Internal Nuklear type
-  nk_text_undo_record* {.importc: "struct nk_text_undo_record",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    where*: cint
-    insert_length*, delete_length*, char_storage*: cshort
-  nk_text_undo_state* {.importc: "struct nk_text_undo_state",
-      completeStruct.} = object
-    ## Internal Nuklear type
-    undo_rec*: pointer
-    undo_point*, redo_point*, undo_char_point*, redo_char_point*: cshort
-  nk_text_edit* {.importc: "struct nk_text_edit", completeStruct.} = object
-    ## Internal Nuklear type
-    clip*: nk_clipboard
-    string*: nk_str
-    filter*: nk_plugin_filter
-    scrollbar*: nk_vec2
-    cursor*, select_start*, select_end*: cint
-    mode*, cursor_at_end_of_line*, initialized*, has_preferred_x*, single_line*,
-      active*, padding1*: uint8
-    preferred_x*: cfloat
-    undo*: nk_text_undo_state
   nk_plugin_paste* = proc (handle: nk_handle; edit: ptr nk_text_edit) {.cdecl.}
     ## Internal Nuklear type
   nk_plugin_copy* = proc (handle: nk_handle; text: cstring; len: cint) {.cdecl.}
