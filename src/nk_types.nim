@@ -820,63 +820,24 @@ type
     seq*, old*: cuint
     scrollbar*: nk_scroll
     mode*, single_line*: uint8
-  nk_property_state* {.importc: "struct nk_property_state",
-      completeStruct.} = object
+  nk_property_state* {.importc: "struct nk_property_state".} = object
     ## Internal Nuklear type
-    active*, prev*, length*, cursor*, select_start*, select_end*, state*: cint
-    buffer*: array[nkMaxNumberBuffer, char]
-    name*: nk_hash
-    seq*, old*: cuint
-  nk_window* {.importc: "struct nk_window", completeStruct.} = object
+    active*: cint
+  nk_window* {.importc: "struct nk_window".} = object
     ## Internal Nuklear type
     layout*: PNkPanel
-    popup*: nk_popup_state
-    parent*, next*, prev*: PNkWindow
-    bounds*: nk_rect
-    seq*, scrolled*, table_count: cuint
-    flags*: nk_flags
     buffer*: nk_command_buffer
     edit*: nk_edit_state
     property*: nk_property_state
-    scrollbar*: nk_scroll
-    name*: nk_hash
-    name_string*: array[nkWindowMaxName, char]
-    scrollbar_hiding_timer*: cfloat
-    widgets_disabled*: nk_bool
-    tables*: ptr nk_table
   PNkWindow* = ptr nk_window
     ## Pointer to nk_window structure
-  nk_buffer_marker* = object
+  nk_allocator* {.importc: "struct nk_allocator".} = object
     ## Internal Nuklear type
-    active*: nk_bool
-    offset*: nk_size
-  nk_memory* {.importc: "struct nk_memory", completeStruct.} = object
+  nk_buffer* {.importc: "struct nk_buffer".} = object
     ## Internal Nuklear type
-    `ptr`*: ptr nk_size
-    size*: nk_size
-  nk_plugin_alloc* = proc (handle: nk_handle; old: pointer;
-      size: nk_size): pointer {.cdecl.}
-    ## Internal Nuklear type
-  nk_plugin_free* = proc (handle: nk_handle; old: pointer) {.cdecl.}
-    ## Internal Nuklear type
-  nk_allocator* {.importc: "struct nk_allocator", completeStruct.} = object
-    ## Internal Nuklear type
-    alloc*: nk_plugin_alloc
-    free*: nk_plugin_free
-    userdata*: nk_handle
-  nk_buffer* {.importc: "struct nk_buffer", completeStruct.} = object
-    ## Internal Nuklear type
-    allocated*, needed*: nk_size
-    memory*: nk_memory
-    size*: nk_size
-    `type`*: AllocationType
-    pool*: nk_allocator
-    grow_factor*: cfloat
-    calls*: nk_size
-    marker*: array[bufferMax, nk_buffer_marker]
   PNkBuffer* = ptr nk_buffer
     ## Pointer to nk_buffer type
-  nk_table* {.importc: "struct nk_table", completeStruct.} = object
+  nk_table* {.importc: "struct nk_table".} = object
     ## Internal Nuklear type
   nk_text_edit* {.importc: "struct nk_text_edit".} = object
     ## Internal Nuklear type
@@ -884,7 +845,7 @@ type
     ## Internal Nuklear type
   nk_plugin_copy* = proc (handle: nk_handle; text: cstring; len: cint) {.cdecl.}
     ## Internal Nuklear type
-  nk_clipboard* {.importc: "struct nk_clipboard", completeStruct.} = object
+  nk_clipboard* {.importc: "struct nk_clipboard".} = object
     ## Internal Nuklear type
     userdata*: nk_handle
     copy*: nk_plugin_copy
@@ -902,7 +863,7 @@ type
   nk_font* {.importc: "struct nk_font".} = object
     ## Internal Nuklear type
     handle*: PNkUserFont
-  nk_font_atlas* {.importc: "struct nk_font_atlas", completeStruct.} = object
+  nk_font_atlas* {.importc: "struct nk_font_atlas".} = object
     ## Internal Nuklear type
     pixel: pointer
     tex_width, tex_height: cint
