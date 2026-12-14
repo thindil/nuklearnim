@@ -762,64 +762,15 @@ type
     length*: cint
     `string`*: cstring
     header*: nk_command
-  nk_row_layout* {.importc: "struct nk_row_layout", completeStruct.} = object
+  nk_panel* {.importc: "struct nk_panel".} = object
     ## Internal Nuklear type
-    index*, columns*, tree_depth*: cint
-    ratio*, item_width*, item_height*, height*, min_height*, item_offset*,
-      filled*: cfloat
-    templates: array[nkMaxLayoutRowTemplateColumns, cfloat]
-    `type`*: PanelRowLayoutType
-  nk_scroll* {.importc: "struct nk_scroll", completeStruct.} = object
-    ## Internal Nuklear type
-    x*, y*: cuint
-  nk_menu_state* {.importc: "struct nk_menu_state", completeStruct.} = object
-    ## Internal Nuklear type
-    x*, y*, w*, h*: cfloat
-    offset*: nk_scroll
-  nk_chart_slot* {.importc: "struct nk_chart_slot", completeStruct.} = object
-    ## Internal Nuklear type
-    `type`*: ChartType
-    color*, highlight*: nk_color
-    min*, max*, range*: cfloat
-    count*, index*: cint
-    last*: nk_vec2
-    show_markers: nk_bool
-    ## Internal Nuklear type
-  nk_chart* {.importc: "struct nk_chart", completeStruct.} = object
-    ## Internal Nuklear type
-    slot*: cint
-    x, y, w, h: cfloat
-    slots: pointer
-  nk_panel* {.importc: "struct nk_panel", completeStruct.} = object
-    ## Internal Nuklear type
-    `type`*: PanelType
-    clip*, bounds*: nk_rect
     flags*: nk_flags
-    border*, at_y*, at_x*, max_x*, header_height*, footer_height*: cfloat
-    row*: nk_row_layout
     parent*: PNkPanel
-    has_scrolling*, offset_x*, offset_y*: cuint
-    menu*: nk_menu_state
-    chart*: nk_chart
-    buffer*: PNkCommandBuffer
   PNkPanel* = ptr nk_panel
     ## Pointer to nk_panel structure
-  nk_popup_state* {.importc: "struct nk_popup_state", completeStruct.} = object
+  nk_edit_state* {.importc: "struct nk_edit_state".} = object
     ## Internal Nuklear type
-    win*: PNkWindow
-    active*: nk_bool
-    `type`*: PanelType
-    name*: nk_hash
-    buf*: nk_popup_buffer
-    combo_count*, con_count*, col_old*, active_con*: cuint
-    header*: nk_rect
-  nk_edit_state* {.importc: "struct nk_edit_state", completeStruct.} = object
-    ## Internal Nuklear type
-    active*, prev*, cursor*, sel_start*, sel_end*: cint
-    name*: nk_hash
-    seq*, old*: cuint
-    scrollbar*: nk_scroll
-    mode*, single_line*: uint8
+    active*: cint
   nk_property_state* {.importc: "struct nk_property_state".} = object
     ## Internal Nuklear type
     active*: cint
